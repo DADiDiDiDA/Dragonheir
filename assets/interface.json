@@ -65,7 +65,7 @@
         {
             "name": "🏝️ 收取海岛矿场资源",
             "entry": "收取海岛资源开始-矿场",
-            "default_check": true,
+            "default_check": false,
             "description": "领取海岛矿场资源",
             "label": "🏝️ 收取海岛矿场资源",
             "doc": "自动完成「🏝️ 收取海岛矿场资源」。"
@@ -73,7 +73,7 @@
         {
             "name": "🐾 收取海岛宠物资源",
             "entry": "收取海岛资源开始-宠物",
-            "default_check": true,
+            "default_check": false,
             "description": "领取海岛宠物孵化资源并开始新的孵化",
             "label": "🐾 收取海岛宠物资源",
             "doc": "自动完成「🐾 收取海岛宠物资源」。"
@@ -81,7 +81,7 @@
         {
             "name": "📤 收取海岛派遣资源",
             "entry": "收取海岛资源开始-派遣",
-            "default_check": true,
+            "default_check": false,
             "description": "领取海岛派遣任务奖励",
             "label": "📤 收取海岛派遣资源",
             "doc": "自动完成「📤 收取海岛派遣资源」。"
