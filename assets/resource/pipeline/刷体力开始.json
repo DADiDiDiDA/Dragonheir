@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1798714132290,
+            "lastSyncTime": 1798723386133,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\刷体力开始.json",
             "savedViewport": {
-                "x": -4134,
-                "y": -535,
-                "zoom": 0.49
+                "x": -1851,
+                "y": -138,
+                "zoom": 0.28
             },
             "filename": "刷体力开始",
             "version": "v2.3.0"
@@ -82,12 +82,12 @@
             }
         },
         "next": [
-            "按Esc返回主界面开始"
+            "体力不足执行关卡内退出"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 7802,
-                "y": 513
+                "x": 7868,
+                "y": 1333
             }
         }
     },
@@ -109,7 +109,7 @@
             }
         },
         "next": [
-            "按Esc返回主界面开始"
+            "体力不足执行关卡内退出"
         ],
         "$__mpe_code": {
             "position": {
@@ -247,63 +247,6 @@
             }
         }
     },
-    "开始进入养成界面-火黯天赋": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "养成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "选择火黯天赋关卡",
-            "[JumpBack]开始进入养成界面-火黯天赋_第二次"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 6012,
-                "y": -322
-            }
-        }
-    },
-    "开始进入养成界面-火黯天赋_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "养成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6246,
-                "y": -552
-            }
-        }
-    },
     "开始进入养成界面-光电天赋": {
         "recognition": {
             "type": "OCR",
@@ -358,6 +301,63 @@
             "position": {
                 "x": 6188,
                 "y": -4
+            }
+        }
+    },
+    "开始进入养成界面-火黯天赋": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "养成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "选择火黯天赋关卡",
+            "[JumpBack]开始进入养成界面-火黯天赋_第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 6012,
+                "y": -322
+            }
+        }
+    },
+    "开始进入养成界面-火黯天赋_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "养成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6246,
+                "y": -552
             }
         }
     },
@@ -1202,7 +1202,7 @@
             }
         }
     },
-    "选择火黯天赋关卡": {
+    "选择光电天赋关卡": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1213,7 +1213,7 @@
                     138
                 ],
                 "expected": [
-                    "火黯"
+                    "光电"
                 ]
             }
         },
@@ -1222,17 +1222,17 @@
         },
         "post_delay": 1000,
         "next": [
-            "[JumpBack]选择火黯天赋关卡_第二次",
+            "[JumpBack]选择光电天赋关卡_第二次",
             "选择完成关卡方式"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6408,
-                "y": -304
+                "x": 6375,
+                "y": 214
             }
         }
     },
-    "选择火黯天赋关卡_第二次": {
+    "选择光电天赋关卡_第二次": {
         "max_hit": 25,
         "recognition": {
             "type": "OCR",
@@ -1244,7 +1244,7 @@
                     138
                 ],
                 "expected": [
-                    "火黯"
+                    "光电"
                 ]
             }
         },
@@ -1254,19 +1254,19 @@
         "post_delay": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 6706,
-                "y": -380
+                "x": 6642,
+                "y": 81
             }
         }
     },
-    "选择火黯天赋关卡开始": {
+    "选择光电天赋关卡开始": {
         "next": [
-            "开始进入养成界面-火黯天赋"
+            "开始进入养成界面-光电天赋"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5626,
-                "y": -227
+                "x": 5553,
+                "y": 245
             }
         }
     },
@@ -1486,7 +1486,7 @@
             }
         }
     },
-    "选择光电天赋关卡": {
+    "选择火黯天赋关卡": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1497,7 +1497,7 @@
                     138
                 ],
                 "expected": [
-                    "光电"
+                    "火黯"
                 ]
             }
         },
@@ -1506,17 +1506,17 @@
         },
         "post_delay": 1000,
         "next": [
-            "[JumpBack]选择光电天赋关卡_第二次",
+            "[JumpBack]选择火黯天赋关卡_第二次",
             "选择完成关卡方式"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6375,
-                "y": 214
+                "x": 6408,
+                "y": -304
             }
         }
     },
-    "选择光电天赋关卡_第二次": {
+    "选择火黯天赋关卡_第二次": {
         "max_hit": 25,
         "recognition": {
             "type": "OCR",
@@ -1528,7 +1528,7 @@
                     138
                 ],
                 "expected": [
-                    "光电"
+                    "火黯"
                 ]
             }
         },
@@ -1538,19 +1538,19 @@
         "post_delay": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 6642,
-                "y": 81
+                "x": 6706,
+                "y": -380
             }
         }
     },
-    "选择光电天赋关卡开始": {
+    "选择火黯天赋关卡开始": {
         "next": [
-            "开始进入养成界面-光电天赋"
+            "开始进入养成界面-火黯天赋"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5553,
-                "y": 245
+                "x": 5626,
+                "y": -227
             }
         }
     },
@@ -1825,6 +1825,14 @@
             "position": {
                 "x": 5499,
                 "y": 649
+            }
+        }
+    },
+    "$__mpe_external_体力不足执行关卡内退出_刷体力开始": {
+        "$__mpe_code": {
+            "position": {
+                "x": 10634,
+                "y": 2213
             }
         }
     }

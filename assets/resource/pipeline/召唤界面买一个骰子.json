@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1798720552088,
+            "lastSyncTime": 1798726292790,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\召唤界面买一个骰子.json",
             "savedViewport": {
-                "x": -3390,
-                "y": 293,
-                "zoom": 0.7
+                "x": -3491,
+                "y": 283,
+                "zoom": 0.81
             },
             "filename": "召唤界面买一个骰子",
             "version": "v2.3.0"
@@ -29,10 +29,10 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    465,
-                    5,
-                    734,
-                    60
+                    1069,
+                    4,
+                    142,
+                    44
                 ],
                 "template": [
                     "骰子图标.png",
@@ -69,12 +69,11 @@
         "recognition": {
             "type": "TemplateMatch",
             "param": {
-                "roi": "判断骰子购买位置",
-                "roi_offset": [
-                    91,
-                    -11,
-                    35,
-                    27
+                "roi": [
+                    1163,
+                    8,
+                    58,
+                    38
                 ],
                 "template": [
                     "扫荡加号-pc.png"

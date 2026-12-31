@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1798713806157,
+            "lastSyncTime": 1798725824973,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\返回主界面.json",
             "savedViewport": {
-                "x": -1298,
-                "y": -184,
-                "zoom": 0.35
+                "x": -2304,
+                "y": -68,
+                "zoom": 0.42
             },
             "filename": "返回主界面",
             "version": "v2.3.0"
@@ -19,8 +19,8 @@
     "$__mpe_anchor_启动游戏一次_返回主界面": {
         "$__mpe_code": {
             "position": {
-                "x": 6241,
-                "y": 2697
+                "x": 6303,
+                "y": 2912
             }
         }
     },
@@ -91,6 +91,17 @@
             }
         }
     },
+    "体力不足执行关卡内退出": {
+        "next": [
+            "退出体力恢复界面"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 6978,
+                "y": 584
+            }
+        }
+    },
     "公告关闭结束": {
         "$__mpe_code": {
             "position": {
@@ -129,8 +140,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6395,
-                "y": 1403
+                "x": 6564,
+                "y": 1324
             }
         }
     },
@@ -139,10 +150,10 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1084,
-                    293,
-                    138,
-                    136
+                    978,
+                    279,
+                    266,
+                    173
                 ],
                 "template": [
                     "战斗退出确认-pc.png",
@@ -158,8 +169,19 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6860,
-                "y": 1344
+                "x": 7096,
+                "y": 1239
+            }
+        }
+    },
+    "关闭": {
+        "next": [
+            "按Esc返回主界面开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 7729,
+                "y": 631
             }
         }
     },
@@ -274,8 +296,8 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 6599,
-                "y": 1104
+                "x": 6479,
+                "y": 1763
             }
         }
     },
@@ -352,8 +374,8 @@
     "好像不是关卡内返回": {
         "$__mpe_code": {
             "position": {
-                "x": 7158,
-                "y": 1737
+                "x": 7463,
+                "y": 1676
             }
         }
     },
@@ -394,8 +416,8 @@
             "[JumpBack]关闭网络失败弹窗",
             "[JumpBack]左下角返回按键",
             "[JumpBack]右上角叉号关闭",
-            "[JumpBack]右上角纯黑叉号关闭",
             "[JumpBack]关卡内返回开始",
+            "[JumpBack]右上角纯黑叉号关闭",
             "[JumpBack]有没有获得奖励界面",
             "[JumpBack]有没有可退出界面",
             "[JumpBack]等待刷体力结束-检测",
@@ -403,8 +425,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5729,
-                "y": 1197
+                "x": 5624,
+                "y": 1187
             }
         }
     },
@@ -463,8 +485,8 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 6353,
-                "y": 2086
+                "x": 6435,
+                "y": 2385
             }
         }
     },
@@ -515,8 +537,8 @@
         "post_delay": 5000,
         "$__mpe_code": {
             "position": {
-                "x": 6392,
-                "y": 1828
+                "x": 6447,
+                "y": 2117
             }
         }
     },
@@ -601,8 +623,8 @@
         },
         "$__mpe_code": {
             "position": {
-                "x": 6314,
-                "y": 2339
+                "x": 6373,
+                "y": 2655
             }
         }
     },
@@ -613,8 +635,46 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5293,
-                "y": 1154
+                "x": 5287,
+                "y": 1261
+            }
+        }
+    },
+    "退出体力恢复界面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    217,
+                    172,
+                    206,
+                    333
+                ],
+                "expected": [
+                    "转换",
+                    "回复",
+                    "购买"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -184,
+                    152,
+                    -69,
+                    -194
+                ]
+            }
+        },
+        "next": [
+            "关闭"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 7346,
+                "y": 560
             }
         }
     }
