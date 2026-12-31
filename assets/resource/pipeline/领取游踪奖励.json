@@ -3,17 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1793966432323,
+            "lastSyncTime": 1798714239260,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\领取游踪奖励.json",
             "savedViewport": {
-                "x": -4282,
-                "y": -121,
-                "zoom": 0.55
+                "x": -4533,
+                "y": 137,
+                "zoom": 0.53
             },
             "filename": "领取游踪奖励",
-            "version": "v2.1.1"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_领取游踪奖励": {
@@ -42,7 +42,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "选择游踪的任务界面",
             "按Esc返回主界面开始"
@@ -55,7 +54,7 @@
         }
     },
     "开始领取任务活跃奖励-游踪": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "[JumpBack]领取任务活跃奖励-游踪",
             "领取任务奖励-游踪",
@@ -68,183 +67,7 @@
             }
         }
     },
-    "进入每日任务界面开始-游踪奖励": {
-        "post_delay": 4000,
-        "next": [
-            "开始选择任务界面",
-            "按Esc返回主界面开始"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 8588,
-                "y": 521
-            }
-        }
-    },
-    "选择任务界面-游踪奖励": {
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    693,
-                    4,
-                    576,
-                    65
-                ],
-                "template": [
-                    "任务图标.png"
-                ],
-                "green_mask": true,
-                "threshold": [
-                    0.5
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "[JumpBack]选择任务界面-游踪奖励-第二次",
-            "[JumpBack]新赛季任务奖励展示-游踪奖励",
-            "进入每日任务界面开始-游踪奖励"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 8097,
-                "y": 525
-            }
-        }
-    },
-    "选择任务界面-游踪奖励-第二次": {
-        "max_hit": 1,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    693,
-                    4,
-                    576,
-                    65
-                ],
-                "template": [
-                    "任务图标.png"
-                ],
-                "green_mask": true,
-                "threshold": [
-                    0.5
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 8523,
-                "y": 1056
-            }
-        }
-    },
-    "选择游踪的任务界面": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1049,
-                    102,
-                    223,
-                    70
-                ],
-                "expected": [
-                    "任务"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "开始领取任务活跃奖励-游踪"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 9442,
-                "y": 162
-            }
-        }
-    },
-    "领取任务奖励-游踪": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1020,
-                    599,
-                    241,
-                    99
-                ],
-                "expected": [
-                    "领取奖励"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "按Esc返回主界面开始"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 10347,
-                "y": 241
-            }
-        }
-    },
-    "领取任务奖励开始-游踪奖励": {
-        "post_delay": 3000,
-        "next": [
-            "选择任务界面-游踪奖励"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 7636,
-                "y": 568
-            }
-        }
-    },
-    "领取任务活跃奖励-游踪": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    1049,
-                    217,
-                    175,
-                    83
-                ],
-                "expected": [
-                    "领取"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 10072,
-                "y": -56
-            }
-        }
-    },
     "新赛季任务奖励展示-游踪奖励": {
-        "post_delay": 2000,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -274,6 +97,178 @@
             "position": {
                 "x": 8611,
                 "y": 776
+            }
+        }
+    },
+    "进入每日任务界面开始-游踪奖励": {
+        "post_delay": 2000,
+        "next": [
+            "开始选择任务界面",
+            "按Esc返回主界面开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 8588,
+                "y": 521
+            }
+        }
+    },
+    "选择任务界面-游踪奖励": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    693,
+                    4,
+                    576,
+                    65
+                ],
+                "template": [
+                    "任务图标.png",
+                    "任务图标-pc.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.5
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "[JumpBack]选择任务界面-游踪奖励-第二次",
+            "[JumpBack]新赛季任务奖励展示-游踪奖励",
+            "进入每日任务界面开始-游踪奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 8097,
+                "y": 525
+            }
+        }
+    },
+    "选择任务界面-游踪奖励-第二次": {
+        "max_hit": 1,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    693,
+                    4,
+                    576,
+                    65
+                ],
+                "template": [
+                    "任务图标.png",
+                    "任务图标-pc.png"
+                ],
+                "green_mask": true,
+                "threshold": [
+                    0.5
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 8523,
+                "y": 1056
+            }
+        }
+    },
+    "选择游踪的任务界面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1043,
+                    91,
+                    230,
+                    128
+                ],
+                "expected": [
+                    "任务"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "开始领取任务活跃奖励-游踪"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 9442,
+                "y": 162
+            }
+        }
+    },
+    "领取任务奖励-游踪": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1010,
+                    559,
+                    263,
+                    151
+                ],
+                "expected": [
+                    "领取奖励"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "按Esc返回主界面开始"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 10347,
+                "y": 241
+            }
+        }
+    },
+    "领取任务奖励开始-游踪奖励": {
+        "post_delay": 1000,
+        "next": [
+            "选择任务界面-游踪奖励"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 7636,
+                "y": 568
+            }
+        }
+    },
+    "领取任务活跃奖励-游踪": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1049,
+                    217,
+                    175,
+                    83
+                ],
+                "expected": [
+                    "领取"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 10072,
+                "y": -56
             }
         }
     }

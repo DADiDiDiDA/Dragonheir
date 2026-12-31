@@ -2,18 +2,44 @@
     "interface_version": 2,
     "name": "Dragonheir",
     "label": "龙息：神寂",
-    "description": "龙息神寂自动化",
+    "description": "《龙息：神寂》自动化脚本：基于 MaaFramework，覆盖日常任务、副本刷体力、海岛与时空涡流（支持安卓端与 PC 端）",
     "contact": "",
     "license": "MIT",
-    "welcome": "111",
+    "welcome": "欢迎使用《龙息：神寂》自动化脚本！PC 端由 pretask 自动从 WeGame 启动游戏，并在游戏退出后关闭 WeGame；刷体力前请先在选项中选好副本与战斗方式，并确保能够通关。",
     "version": "1.5.2",
     "controller": [
         {
             "name": "安卓端",
             "type": "Adb",
-            "display_short_side": 720
+            "display_short_side": 720,
+            "label": "安卓端（ADB）",
+            "description": "通过 ADB 连接安卓模拟器或真机，推荐 MuMu 模拟器（分辨率 1920 × 1080）"
+        },
+        {
+            "name": "PC端",
+            "label": "PC端（Win32）",
+            "type": "Win32",
+            "display_short_side": 720,
+            "win32": {
+                "class_regex": "UnityWndClass",
+                "window_regex": "^龙息.*$",
+                "screencap": "PrintWindow",
+                "mouse": "Seize",
+                "keyboard": "Seize"
+            },
+            "description": "连接 Windows 客户端窗口（标题含「龙息」、类名 UnityWndClass），运行前由 pretask 自动从 WeGame 启动游戏"
         }
     ],
+    "pretask": {
+        "exec": "C:\\Windows\\System32\\cmd.exe",
+        "args": [
+            "/c",
+            "..\\agent\\run_pretask.cmd"
+        ],
+        "controller": [
+            "PC端"
+        ]
+    },
     "resource": [
         {
             "name": "官服",
@@ -30,7 +56,7 @@
             "option": [
                 "选择是否启动游戏"
             ],
-            "description": "启动游戏并进入主界面",
+            "description": "启动游戏并进入主界面（PC 端由 pretask 启动，默认不在此处启动）",
             "label": "🎮 启动游戏",
             "doc": "自动完成「🎮 启动游戏」。"
         },
@@ -46,7 +72,7 @@
             "name": "⚔️ 第一次刷体力",
             "entry": "进入冒险界面",
             "default_check": true,
-            "description": "自动扫荡指定副本；需要手动选择要刷取的副本类型和战斗方式；确保你打得过最新的关卡！！！打不过用扫荡卷，不然会卡住",
+            "description": "按选项刷取指定副本；需先选好副本与战斗方式，打不过请改用扫荡",
             "option": [
                 "开始选择打什么关卡",
                 "战斗方式选择"
@@ -58,7 +84,7 @@
             "name": "🏛️ 工会签到",
             "entry": "开始工会签到开始",
             "default_check": true,
-            "description": "进入工会并进行金币捐赠签到",
+            "description": "进入工会并完成金币捐赠签到",
             "label": "🏛️ 工会签到",
             "doc": "自动完成「🏛️ 工会签到」。"
         },
@@ -66,7 +92,7 @@
             "name": "🏝️ 收取海岛矿场资源",
             "entry": "收取海岛资源开始-矿场",
             "default_check": false,
-            "description": "领取海岛矿场资源",
+            "description": "领取海岛矿场产出的资源",
             "label": "🏝️ 收取海岛矿场资源",
             "doc": "自动完成「🏝️ 收取海岛矿场资源」。"
         },
@@ -74,7 +100,7 @@
             "name": "🐾 收取海岛宠物资源",
             "entry": "收取海岛资源开始-宠物",
             "default_check": false,
-            "description": "领取海岛宠物孵化资源并开始新的孵化",
+            "description": "领取海岛宠物孵化资源，并开始新的孵化",
             "label": "🐾 收取海岛宠物资源",
             "doc": "自动完成「🐾 收取海岛宠物资源」。"
         },
@@ -82,7 +108,7 @@
             "name": "📤 收取海岛派遣资源",
             "entry": "收取海岛资源开始-派遣",
             "default_check": false,
-            "description": "领取海岛派遣任务奖励",
+            "description": "领取海岛派遣任务的奖励",
             "label": "📤 收取海岛派遣资源",
             "doc": "自动完成「📤 收取海岛派遣资源」。"
         },
@@ -90,7 +116,7 @@
             "name": "🎲 召唤界面购买骰子",
             "entry": "召唤界面买一个骰子开始",
             "default_check": true,
-            "description": "在召唤界面购买一个骰子，以完成每日任务（每次执行都会买一次欧）",
+            "description": "在召唤界面购买一个骰子以完成每日任务（每次执行都会购买一次）",
             "label": "🎲 召唤界面购买骰子",
             "doc": "自动完成「🎲 召唤界面购买骰子」。"
         },
@@ -98,7 +124,7 @@
             "name": "🌀 刷取时空涡流",
             "entry": "刷取时空涡流开始",
             "default_check": true,
-            "description": "自动挑战时空涡流并领取奖励（不打狂暴时空涡流欧）",
+            "description": "自动挑战时空涡流并领取奖励（不挑战狂暴时空涡流）",
             "label": "🌀 刷取时空涡流",
             "doc": "自动完成「🌀 刷取时空涡流」。"
         },
@@ -106,7 +132,7 @@
             "name": "⚔️ 使用剩余体力",
             "entry": "进入冒险界面",
             "default_check": true,
-            "description": "自动扫荡指定副本；需要手动选择要刷取的副本类型和战斗方式；确保你打得过最新的关卡！！！打不过用扫荡卷，不然会卡住",
+            "description": "按选项消耗剩余体力刷取指定副本；需先选好副本与战斗方式",
             "option": [
                 "开始选择打什么关卡",
                 "战斗方式选择"
@@ -135,8 +161,8 @@
         "选择是否启动游戏": {
             "type": "select",
             "label": "选择是否启动游戏",
-            "description": "选择进入游戏时是否自动启动游戏APP",
-            "default_case": "启动游戏",
+            "description": "选择「启动游戏」任务是否自动启动游戏（PC 端由 pretask 启动，默认不启动）",
+            "default_case": "不启动游戏",
             "cases": [
                 {
                     "name": "启动游戏",
@@ -147,7 +173,8 @@
                                 "启动龙息游戏"
                             ]
                         }
-                    }
+                    },
+                    "description": "由脚本启动游戏 APP"
                 },
                 {
                     "name": "不启动游戏",
@@ -158,20 +185,21 @@
                                 "不启动龙息游戏"
                             ]
                         }
-                    }
+                    },
+                    "description": "游戏已在后台运行，直接进入后续流程"
                 }
             ]
         },
         "开始选择打什么关卡": {
             "type": "select",
             "label": "副本选择",
-            "description": "选择要自动刷取的副本",
-            "default_case": "剧毒墓穴",
+            "description": "选择「第一次刷体力 / 使用剩余体力」要刷取的副本，默认经验或金币关卡",
+            "default_case": "经验关卡",
             "cases": [
                 {
                     "name": "经验关卡",
                     "label": "经验或金币关卡",
-                    "description": "扫荡经验或金币副本",
+                    "description": "刷取经验或金币副本（如经验-地精据点）",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
@@ -181,37 +209,37 @@
                     }
                 },
                 {
-                    "name": "电毒天赋",
-                    "label": "电毒天赋",
-                    "description": "扫荡电毒天赋副本",
+                    "name": "光电天赋",
+                    "label": "光电天赋",
+                    "description": "刷取天赋-光电阵营副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
-                                "选择电毒天赋关卡开始"
+                                "选择光电天赋关卡开始"
                             ]
                         }
                     }
                 },
                 {
-                    "name": "霜火天赋",
-                    "label": "霜火天赋",
-                    "description": "扫荡霜火天赋副本",
+                    "name": "霜毒天赋",
+                    "label": "霜毒天赋",
+                    "description": "刷取天赋-霜毒阵营副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
-                                "选择霜火天赋关卡开始"
+                                "选择霜毒天赋关卡开始"
                             ]
                         }
                     }
                 },
                 {
-                    "name": "光黯天赋",
-                    "label": "光黯天赋",
-                    "description": "扫荡光黯天赋副本",
+                    "name": "火黯天赋",
+                    "label": "火黯天赋",
+                    "description": "刷取天赋-火黯阵营副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
-                                "选择光黯天赋关卡开始"
+                                "选择火黯天赋关卡开始"
                             ]
                         }
                     }
@@ -219,7 +247,7 @@
                 {
                     "name": "剧毒墓穴",
                     "label": "剧毒墓穴",
-                    "description": "扫荡剧毒墓穴副本",
+                    "description": "刷取剧毒墓穴装备副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
@@ -231,7 +259,7 @@
                 {
                     "name": "诅咒巢穴",
                     "label": "诅咒巢穴",
-                    "description": "扫荡诅咒巢穴副本",
+                    "description": "刷取诅咒巢穴装备副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
@@ -243,7 +271,7 @@
                 {
                     "name": "腐烂墓穴",
                     "label": "腐烂墓穴",
-                    "description": "扫荡腐烂墓穴副本",
+                    "description": "刷取腐烂墓穴装备副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
@@ -255,7 +283,7 @@
                 {
                     "name": "异教遗迹",
                     "label": "异教遗迹",
-                    "description": "扫荡异教遗迹副本",
+                    "description": "刷取异教遗迹装备副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
@@ -267,7 +295,7 @@
                 {
                     "name": "古战场遗迹",
                     "label": "古战场遗迹",
-                    "description": "扫荡古战场遗迹副本",
+                    "description": "刷取古战场遗迹装备副本",
                     "pipeline_override": {
                         "开始选择打什么关卡": {
                             "next": [
@@ -281,13 +309,13 @@
         "战斗方式选择": {
             "type": "select",
             "label": "战斗方式",
-            "description": "选择副本挑战方式",
+            "description": "选择副本的战斗方式，默认正常挑战",
             "default_case": "正常挑战方式",
             "cases": [
                 {
                     "name": "一键扫荡方式",
                     "label": "扫荡",
-                    "description": "使用扫荡券快速完成；必须要有足够的扫荡卷",
+                    "description": "使用扫荡券快速完成，需备足扫荡券",
                     "pipeline_override": {
                         "选择完成关卡方式": {
                             "next": [

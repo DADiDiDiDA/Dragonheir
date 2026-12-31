@@ -3,13 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1798714143980,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\收取海岛派遣资源.json",
             "savedViewport": {
-                "x": -2022,
-                "y": 70,
-                "zoom": 0.59
+                "x": -1424,
+                "y": -18,
+                "zoom": 0.42
             },
             "filename": "收取海岛派遣资源",
-            "version": "v2.1.0"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_收取海岛派遣资源": {
@@ -21,7 +25,7 @@
         }
     },
     "准备第二页新的派遣": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "新的派遣-第二页",
             "按Esc返回主界面开始"
@@ -34,7 +38,7 @@
         }
     },
     "开始寻找新的派遣-第一页": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "新的派遣-第一页",
             "开始新的派遣-第二页"
@@ -69,7 +73,7 @@
         }
     },
     "开始检查派遣剩余次数是否为0": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "检查派遣剩余次数是否为0-第一次",
             "开始寻找新的派遣-第一页"
@@ -82,7 +86,7 @@
         }
     },
     "开始检查派遣次数是否为0-第三次": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "检查派遣剩余次数是否为0-第三次",
             "准备第二页新的派遣"
@@ -112,7 +116,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "开始新的派遣-第一页"
         ],
@@ -124,7 +128,7 @@
         }
     },
     "收取海岛资源开始-派遣": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "进入海岛界面-派遣",
             "无海岛界面-已位于海岛派遣"
@@ -147,14 +151,14 @@
                     537
                 ],
                 "template": [
-                    "海岛派遣按钮.png"
+                    "海岛派遣按钮.png",
+                    "海岛预约派遣按钮-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "新的派遣结束-第一页"
         ],
@@ -176,14 +180,14 @@
                     537
                 ],
                 "template": [
-                    "海岛派遣按钮.png"
+                    "海岛派遣按钮.png",
+                    "海岛预约派遣按钮-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "新的派遣结束-第二页"
         ],
@@ -297,7 +301,6 @@
                 ]
             }
         },
-        "post_delay": 2000,
         "next": [
             "开始检查派遣次数是否为0-第三次"
         ],
@@ -326,7 +329,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "确认派遣奖励结束"
         ],
@@ -338,7 +340,7 @@
         }
     },
     "确认派遣奖励开始": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "确认派遣奖励",
             "开始进入派遣中心"
@@ -379,7 +381,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 5000,
+        "post_delay": 3000,
         "next": [
             "进入海岛界面结束"
         ],
@@ -391,7 +393,7 @@
         }
     },
     "进入海岛界面结束": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "领取旧的派遣奖励-派遣",
             "开始进入派遣中心"
@@ -414,7 +416,8 @@
                     190
                 ],
                 "template": [
-                    "派遣奖励标志.png"
+                    "派遣奖励标志.png",
+                    "派遣奖励标志-pc.png"
                 ],
                 "threshold": [
                     0.55
@@ -424,7 +427,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "确认派遣奖励开始"
         ],

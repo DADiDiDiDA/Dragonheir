@@ -3,13 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1798714139396,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\开始工会签到.json",
             "savedViewport": {
-                "x": -5206,
-                "y": -92,
-                "zoom": 0.68
+                "x": -4277,
+                "y": -33,
+                "zoom": 0.56
             },
             "filename": "开始工会签到",
-            "version": "v2.1.0"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_开始工会签到": {
@@ -32,7 +36,6 @@
         }
     },
     "开始进入捐赠界面": {
-        "post_delay": 2000,
         "next": [
             "进入捐赠界面",
             "[JumpBack]进入工会界面-第二次",
@@ -46,7 +49,7 @@
         }
     },
     "开始金币捐赠": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "金币捐赠",
             "按Esc返回主界面开始"
@@ -69,7 +72,8 @@
                     70
                 ],
                 "template": [
-                    "公会界面.png"
+                    "公会界面.png",
+                    "公会界面-pc.png"
                 ],
                 "green_mask": true
             }
@@ -77,7 +81,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "开始进入捐赠界面"
         ],
@@ -85,6 +89,35 @@
             "position": {
                 "x": 7894,
                 "y": 462
+            }
+        }
+    },
+    "进入工会界面-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    703,
+                    4,
+                    565,
+                    70
+                ],
+                "template": [
+                    "公会界面.png",
+                    "公会界面-pc.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 8600,
+                "y": 692
             }
         }
     },
@@ -106,7 +139,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "开始金币捐赠"
         ],
@@ -135,7 +167,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "按Esc返回主界面开始"
         ],
@@ -143,34 +174,6 @@
             "position": {
                 "x": 9270,
                 "y": 232
-            }
-        }
-    },
-    "进入工会界面-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    703,
-                    4,
-                    565,
-                    70
-                ],
-                "template": [
-                    "公会界面.png"
-                ],
-                "green_mask": true
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 8600,
-                "y": 692
             }
         }
     }

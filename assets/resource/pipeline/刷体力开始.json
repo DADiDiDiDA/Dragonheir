@@ -3,13 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1798714132290,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\刷体力开始.json",
             "savedViewport": {
-                "x": -4806,
-                "y": -438,
-                "zoom": 0.59
+                "x": -4134,
+                "y": -535,
+                "zoom": 0.49
             },
             "filename": "刷体力开始",
-            "version": "v2.1.0"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_刷体力开始": {
@@ -49,7 +53,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "开始调整扫荡次数"
         ],
@@ -65,10 +69,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    606,
-                    449,
-                    307,
-                    170
+                    572,
+                    410,
+                    352,
+                    235
                 ],
                 "expected": [
                     "转化",
@@ -125,7 +129,8 @@
                     189
                 ],
                 "template": [
-                    "关卡内输出图标.png"
+                    "关卡内输出图标.png",
+                    "关卡内输出图标-pc.png"
                 ]
             }
         },
@@ -144,10 +149,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    1093,
-                    436,
-                    188,
-                    66
+                    1092,
+                    427,
+                    182,
+                    146
                 ],
                 "expected": [
                     "快速战斗"
@@ -157,7 +162,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "调整快速战斗倍率",
             "开始正常战斗执行"
@@ -180,14 +185,14 @@
                     193
                 ],
                 "template": [
-                    "战斗开始图标.png"
+                    "战斗开始图标.png",
+                    "战斗开始图标-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "有没有装备提示-刷体力"
         ],
@@ -215,13 +220,14 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1041,
-                    439,
-                    81,
-                    89
+                    953,
+                    422,
+                    184,
+                    122
                 ],
                 "template": [
-                    "扫荡加号.png"
+                    "扫荡加号.png",
+                    "扫荡加号-pc.png"
                 ]
             }
         },
@@ -230,7 +236,7 @@
         },
         "repeat": 11,
         "repeat_delay": 800,
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "确认扫荡正式开始"
         ],
@@ -241,7 +247,7 @@
             }
         }
     },
-    "开始进入养成界面-电毒天赋": {
+    "开始进入养成界面-火黯天赋": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -259,10 +265,67 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
-            "选择电毒天赋关卡",
-            "[JumpBack]开始进入养成界面-电毒天赋_第二次"
+            "选择火黯天赋关卡",
+            "[JumpBack]开始进入养成界面-火黯天赋_第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 6012,
+                "y": -322
+            }
+        }
+    },
+    "开始进入养成界面-火黯天赋_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "养成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6246,
+                "y": -552
+            }
+        }
+    },
+    "开始进入养成界面-光电天赋": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "养成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "选择光电天赋关卡",
+            "[JumpBack]开始进入养成界面-光电天赋_第二次"
         ],
         "$__mpe_code": {
             "position": {
@@ -271,7 +334,8 @@
             }
         }
     },
-    "开始进入养成界面-光黯天赋": {
+    "开始进入养成界面-光电天赋_第二次": {
+        "max_hit": 25,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -289,15 +353,11 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
-        "next": [
-            "选择光黯天赋关卡",
-            "[JumpBack]开始进入养成界面-光黯天赋_第二次"
-        ],
+        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
-                "x": 6012,
-                "y": -322
+                "x": 6188,
+                "y": -4
             }
         }
     },
@@ -319,7 +379,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "选择经验关卡",
             "[JumpBack]开始进入养成界面-经验关卡_第二次"
@@ -331,7 +391,8 @@
             }
         }
     },
-    "开始进入养成界面-霜火天赋": {
+    "开始进入养成界面-经验关卡_第二次": {
+        "max_hit": 25,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -349,10 +410,36 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6317,
+                "y": -1076
+            }
+        }
+    },
+    "开始进入养成界面-霜毒天赋": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "养成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
         "next": [
-            "选择霜火天赋关卡",
-            "[JumpBack]开始进入养成界面-霜火天赋_第二次"
+            "选择霜毒天赋关卡",
+            "[JumpBack]开始进入养成界面-霜毒天赋_第二次"
         ],
         "$__mpe_code": {
             "position": {
@@ -361,8 +448,35 @@
             }
         }
     },
+    "开始进入养成界面-霜毒天赋_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "养成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6153,
+                "y": 420
+            }
+        }
+    },
     "开始进入快速战斗界面": {
-        "post_delay": 6000,
+        "post_delay": 4000,
         "next": [
             "开始快速体力消耗"
         ],
@@ -391,7 +505,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "选择剧毒墓穴关卡",
             "[JumpBack]开始进入装备界面-剧毒墓穴_第二次"
@@ -403,7 +517,8 @@
             }
         }
     },
-    "开始进入装备界面-诅咒巢穴": {
+    "开始进入装备界面-剧毒墓穴_第二次": {
+        "max_hit": 25,
         "recognition": {
             "type": "OCR",
             "param": {
@@ -421,15 +536,11 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
-        "next": [
-            "选择诅咒巢穴关卡",
-            "[JumpBack]开始进入装备界面-诅咒巢穴_第二次"
-        ],
+        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
-                "x": 5870,
-                "y": 1821
+                "x": 6109,
+                "y": 1072
             }
         }
     },
@@ -451,7 +562,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "选择古战场遗迹关卡",
             "[JumpBack]开始进入装备界面-古战场遗迹_第二次"
@@ -460,6 +571,33 @@
             "position": {
                 "x": 5871,
                 "y": 3129
+            }
+        }
+    },
+    "开始进入装备界面-古战场遗迹_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "装备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6127,
+                "y": 3469
             }
         }
     },
@@ -481,7 +619,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "选择异教遗迹关卡",
             "[JumpBack]开始进入装备界面-异教遗迹_第二次"
@@ -490,6 +628,33 @@
             "position": {
                 "x": 5886,
                 "y": 2807
+            }
+        }
+    },
+    "开始进入装备界面-异教遗迹_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "装备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6159,
+                "y": 2991
             }
         }
     },
@@ -511,7 +676,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "选择腐烂墓穴关卡",
             "[JumpBack]开始进入装备界面-腐烂墓穴_第二次"
@@ -523,12 +688,96 @@
             }
         }
     },
+    "开始进入装备界面-腐烂墓穴_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "装备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6134,
+                "y": 2225
+            }
+        }
+    },
+    "开始进入装备界面-诅咒巢穴": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "装备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "next": [
+            "选择诅咒巢穴关卡",
+            "[JumpBack]开始进入装备界面-诅咒巢穴_第二次"
+        ],
+        "$__mpe_code": {
+            "position": {
+                "x": 5870,
+                "y": 1821
+            }
+        }
+    },
+    "开始进入装备界面-诅咒巢穴_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    195,
+                    644,
+                    934,
+                    61
+                ],
+                "expected": [
+                    "装备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6147,
+                "y": 1624
+            }
+        }
+    },
     "开始选择打什么关卡": {
         "next": [
-            "选择光黯天赋关卡开始",
+            "选择火黯天赋关卡开始",
             "选择经验关卡开始",
-            "选择电毒天赋关卡开始",
-            "选择霜火天赋关卡开始",
+            "选择光电天赋关卡开始",
+            "选择霜毒天赋关卡开始",
             "选择剧毒墓穴关卡开始",
             "选择诅咒巢穴关卡开始",
             "选择腐烂墓穴关卡开始",
@@ -547,10 +796,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    887,
-                    554,
-                    160,
-                    47
+                    799,
+                    492,
+                    287,
+                    141
                 ],
                 "expected": [
                     "开始"
@@ -560,7 +809,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "有没有装备提示-刷体力"
         ],
@@ -572,7 +820,7 @@
         }
     },
     "是否有体力不足提示": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "体力不足无法挑战",
             "有没有关卡提示信息-刷体力"
@@ -589,10 +837,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    567,
-                    476,
-                    147,
-                    57
+                    544,
+                    441,
+                    206,
+                    128
                 ],
                 "expected": [
                     "继续"
@@ -602,7 +850,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "开始进入快速战斗界面"
         ],
@@ -614,7 +861,7 @@
         }
     },
     "有没有关卡提示信息-刷体力": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "有关卡提示信息-刷体力",
             "开始进入快速战斗界面"
@@ -627,7 +874,7 @@
         }
     },
     "有没有装备提示-刷体力": {
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]装备无法挑战-快速战斗检测",
             "刷体力是否开始检测",
@@ -658,7 +905,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 7000,
+        "post_delay": 5000,
         "next": [
             "[JumpBack]正常挑战方式_第二次",
             "是否有体力不足提示"
@@ -670,15 +917,16 @@
             }
         }
     },
-    "确认扫荡正式开始": {
+    "正常挑战方式_第二次": {
+        "max_hit": 25,
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    879,
-                    554,
-                    157,
-                    42
+                    795,
+                    612,
+                    458,
+                    78
                 ],
                 "expected": [
                     "挑战"
@@ -688,7 +936,33 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 5000,
+        "$__mpe_code": {
+            "position": {
+                "x": 7371,
+                "y": 1046
+            }
+        }
+    },
+    "确认扫荡正式开始": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    813,
+                    494,
+                    254,
+                    133
+                ],
+                "expected": [
+                    "挑战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
         "next": [
             "按Esc返回主界面开始"
         ],
@@ -726,7 +1000,6 @@
                 ]
             }
         },
-        "post_delay": 2000,
         "next": [
             "按Esc返回主界面开始"
         ],
@@ -755,7 +1028,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
                 "x": 10089,
@@ -768,21 +1040,25 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1081,
-                    305,
-                    95,
-                    78
+                    723,
+                    281,
+                    517,
+                    121
                 ],
                 "template": [
                     "奖励倍数图标.png",
-                    "奖励倍数已激活图标.png"
-                ]
+                    "奖励倍数已激活图标.png",
+                    "奖励倍数图标-pc.png",
+                    "奖励倍数已激活图标-pc.png"
+                ],
+                "order_by": "Horizontal",
+                "index": -1
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "调整快速战斗次数",
             "[JumpBack]调整快速战斗倍率-第二次"
@@ -800,25 +1076,29 @@
             "type": "TemplateMatch",
             "param": {
                 "roi": [
-                    1079,
-                    302,
-                    121,
-                    93
+                    723,
+                    281,
+                    517,
+                    121
                 ],
                 "template": [
                     "奖励倍数图标.png",
-                    "奖励倍数已激活图标.png"
-                ]
+                    "奖励倍数已激活图标.png",
+                    "奖励倍数图标-pc.png",
+                    "奖励倍数已激活图标-pc.png"
+                ],
+                "order_by": "Horizontal",
+                "index": -1
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
-                "x": 9710,
-                "y": 821
+                "x": 9745,
+                "y": 713
             }
         }
     },
@@ -840,7 +1120,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "[JumpBack]调整快速战斗倍率-第二次",
             "快速战斗正式开始"
@@ -863,14 +1143,15 @@
                     150
                 ],
                 "template": [
-                    "刷体力标志.png"
+                    "刷体力标志.png",
+                    "刷体力标志-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "[JumpBack]进入关卡初次选择_第二次",
             "开始选择打什么关卡"
@@ -879,6 +1160,34 @@
             "position": {
                 "x": 4448,
                 "y": 152
+            }
+        }
+    },
+    "进入关卡初次选择_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1115,
+                    559,
+                    157,
+                    150
+                ],
+                "template": [
+                    "刷体力标志.png",
+                    "刷体力标志-pc.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000,
+        "$__mpe_code": {
+            "position": {
+                "x": 4774,
+                "y": -24
             }
         }
     },
@@ -893,7 +1202,7 @@
             }
         }
     },
-    "选择光黯天赋关卡": {
+    "选择火黯天赋关卡": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -904,16 +1213,16 @@
                     138
                 ],
                 "expected": [
-                    "光黯"
+                    "火黯"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
-            "[JumpBack]选择光黯天赋关卡_第二次",
+            "[JumpBack]选择火黯天赋关卡_第二次",
             "选择完成关卡方式"
         ],
         "$__mpe_code": {
@@ -923,9 +1232,36 @@
             }
         }
     },
-    "选择光黯天赋关卡开始": {
+    "选择火黯天赋关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    141,
+                    392,
+                    1019,
+                    138
+                ],
+                "expected": [
+                    "火黯"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6706,
+                "y": -380
+            }
+        }
+    },
+    "选择火黯天赋关卡开始": {
         "next": [
-            "开始进入养成界面-光黯天赋"
+            "开始进入养成界面-火黯天赋"
         ],
         "$__mpe_code": {
             "position": {
@@ -952,7 +1288,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]选择剧毒墓穴关卡_第二次",
             "选择完成关卡方式"
@@ -961,6 +1297,33 @@
             "position": {
                 "x": 6183,
                 "y": 1279
+            }
+        }
+    },
+    "选择剧毒墓穴关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    41,
+                    398,
+                    1226,
+                    118
+                ],
+                "expected": [
+                    "剧毒"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6419,
+                "y": 1066
             }
         }
     },
@@ -993,7 +1356,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]选择古战场遗迹关卡_第二次",
             "选择完成关卡方式"
@@ -1002,6 +1365,33 @@
             "position": {
                 "x": 6281,
                 "y": 3153
+            }
+        }
+    },
+    "选择古战场遗迹关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    41,
+                    398,
+                    1226,
+                    118
+                ],
+                "expected": [
+                    "古战场"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6577,
+                "y": 3468
             }
         }
     },
@@ -1046,7 +1436,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]选择异教遗迹关卡_第二次",
             "选择完成关卡方式"
@@ -1055,6 +1445,33 @@
             "position": {
                 "x": 6202,
                 "y": 2789
+            }
+        }
+    },
+    "选择异教遗迹关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    41,
+                    398,
+                    1226,
+                    118
+                ],
+                "expected": [
+                    "异教"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6506,
+                "y": 2870
             }
         }
     },
@@ -1069,7 +1486,7 @@
             }
         }
     },
-    "选择电毒天赋关卡": {
+    "选择光电天赋关卡": {
         "recognition": {
             "type": "OCR",
             "param": {
@@ -1080,16 +1497,16 @@
                     138
                 ],
                 "expected": [
-                    "电毒"
+                    "光电"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
-            "[JumpBack]选择电毒天赋关卡_第二次",
+            "[JumpBack]选择光电天赋关卡_第二次",
             "选择完成关卡方式"
         ],
         "$__mpe_code": {
@@ -1099,9 +1516,36 @@
             }
         }
     },
-    "选择电毒天赋关卡开始": {
+    "选择光电天赋关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    141,
+                    392,
+                    1019,
+                    138
+                ],
+                "expected": [
+                    "光电"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6642,
+                "y": 81
+            }
+        }
+    },
+    "选择光电天赋关卡开始": {
         "next": [
-            "开始进入养成界面-电毒天赋"
+            "开始进入养成界面-光电天赋"
         ],
         "$__mpe_code": {
             "position": {
@@ -1129,7 +1573,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]选择经验关卡_第二次",
             "选择完成关卡方式"
@@ -1138,6 +1582,34 @@
             "position": {
                 "x": 6493,
                 "y": -777
+            }
+        }
+    },
+    "选择经验关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    141,
+                    392,
+                    1019,
+                    138
+                ],
+                "expected": [
+                    "经验",
+                    "金币"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6805,
+                "y": -944
             }
         }
     },
@@ -1170,7 +1642,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]选择腐烂墓穴关卡_第二次",
             "选择完成关卡方式"
@@ -1179,6 +1651,33 @@
             "position": {
                 "x": 6241,
                 "y": 2500
+            }
+        }
+    },
+    "选择腐烂墓穴关卡_第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    41,
+                    398,
+                    1226,
+                    118
+                ],
+                "expected": [
+                    "腐烂"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "$__mpe_code": {
+            "position": {
+                "x": 6473,
+                "y": 2237
             }
         }
     },
@@ -1211,7 +1710,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "[JumpBack]选择诅咒巢穴关卡_第二次",
             "选择完成关卡方式"
@@ -1220,464 +1719,6 @@
             "position": {
                 "x": 6242,
                 "y": 1834
-            }
-        }
-    },
-    "选择诅咒巢穴关卡开始": {
-        "next": [
-            "开始进入装备界面-诅咒巢穴"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 5538,
-                "y": 1809
-            }
-        }
-    },
-    "选择霜火天赋关卡": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    141,
-                    392,
-                    1019,
-                    138
-                ],
-                "expected": [
-                    "霜火"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "next": [
-            "[JumpBack]选择霜火天赋关卡_第二次",
-            "选择完成关卡方式"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 6317,
-                "y": 598
-            }
-        }
-    },
-    "选择霜火天赋关卡开始": {
-        "next": [
-            "开始进入养成界面-霜火天赋"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 5499,
-                "y": 649
-            }
-        }
-    },
-    "进入关卡初次选择_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "TemplateMatch",
-            "param": {
-                "roi": [
-                    1115,
-                    559,
-                    157,
-                    150
-                ],
-                "template": [
-                    "刷体力标志.png"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 4774,
-                "y": -24
-            }
-        }
-    },
-    "开始进入养成界面-经验关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "养成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6317,
-                "y": -1076
-            }
-        }
-    },
-    "选择经验关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    141,
-                    392,
-                    1019,
-                    138
-                ],
-                "expected": [
-                    "经验",
-                    "金币"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6805,
-                "y": -944
-            }
-        }
-    },
-    "开始进入养成界面-光黯天赋_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "养成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6246,
-                "y": -552
-            }
-        }
-    },
-    "选择光黯天赋关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    141,
-                    392,
-                    1019,
-                    138
-                ],
-                "expected": [
-                    "光黯"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6706,
-                "y": -380
-            }
-        }
-    },
-    "开始进入养成界面-电毒天赋_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "养成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6188,
-                "y": -4
-            }
-        }
-    },
-    "选择电毒天赋关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    141,
-                    392,
-                    1019,
-                    138
-                ],
-                "expected": [
-                    "电毒"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6642,
-                "y": 81
-            }
-        }
-    },
-    "开始进入养成界面-霜火天赋_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "养成"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6153,
-                "y": 420
-            }
-        }
-    },
-    "选择霜火天赋关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    141,
-                    392,
-                    1019,
-                    138
-                ],
-                "expected": [
-                    "霜火"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6600,
-                "y": 397
-            }
-        }
-    },
-    "开始进入装备界面-古战场遗迹_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "装备"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6127,
-                "y": 3469
-            }
-        }
-    },
-    "选择古战场遗迹关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    41,
-                    398,
-                    1226,
-                    118
-                ],
-                "expected": [
-                    "古战场"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6577,
-                "y": 3468
-            }
-        }
-    },
-    "选择异教遗迹关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    41,
-                    398,
-                    1226,
-                    118
-                ],
-                "expected": [
-                    "异教"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6506,
-                "y": 2870
-            }
-        }
-    },
-    "开始进入装备界面-异教遗迹_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "装备"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6159,
-                "y": 2991
-            }
-        }
-    },
-    "开始进入装备界面-腐烂墓穴_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "装备"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6134,
-                "y": 2225
-            }
-        }
-    },
-    "选择腐烂墓穴关卡_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    41,
-                    398,
-                    1226,
-                    118
-                ],
-                "expected": [
-                    "腐烂"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 3000,
-        "$__mpe_code": {
-            "position": {
-                "x": 6473,
-                "y": 2237
             }
         }
     },
@@ -1700,7 +1741,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "$__mpe_code": {
             "position": {
                 "x": 6507,
@@ -1708,111 +1749,82 @@
             }
         }
     },
-    "开始进入装备界面-诅咒巢穴_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    195,
-                    644,
-                    934,
-                    61
-                ],
-                "expected": [
-                    "装备"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 4000,
+    "选择诅咒巢穴关卡开始": {
+        "next": [
+            "开始进入装备界面-诅咒巢穴"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 6147,
-                "y": 1624
+                "x": 5538,
+                "y": 1809
             }
         }
     },
-    "开始进入装备界面-剧毒墓穴_第二次": {
-        "max_hit": 25,
+    "选择霜毒天赋关卡": {
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    195,
-                    644,
-                    934,
-                    61
+                    141,
+                    392,
+                    1019,
+                    138
                 ],
                 "expected": [
-                    "装备"
+                    "霜毒"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 1000,
+        "next": [
+            "[JumpBack]选择霜毒天赋关卡_第二次",
+            "选择完成关卡方式"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 6109,
-                "y": 1072
+                "x": 6317,
+                "y": 598
             }
         }
     },
-    "选择剧毒墓穴关卡_第二次": {
+    "选择霜毒天赋关卡_第二次": {
         "max_hit": 25,
         "recognition": {
             "type": "OCR",
             "param": {
                 "roi": [
-                    41,
-                    398,
-                    1226,
-                    118
+                    141,
+                    392,
+                    1019,
+                    138
                 ],
                 "expected": [
-                    "剧毒"
+                    "霜毒"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "$__mpe_code": {
             "position": {
-                "x": 6419,
-                "y": 1066
+                "x": 6600,
+                "y": 397
             }
         }
     },
-    "正常挑战方式_第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    795,
-                    612,
-                    458,
-                    78
-                ],
-                "expected": [
-                    "挑战"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 7000,
+    "选择霜毒天赋关卡开始": {
+        "next": [
+            "开始进入养成界面-霜毒天赋"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 7371,
-                "y": 1046
+                "x": 5499,
+                "y": 649
             }
         }
     }

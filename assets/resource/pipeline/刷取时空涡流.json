@@ -3,13 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1798714135434,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\刷取时空涡流.json",
             "savedViewport": {
-                "x": -3639,
-                "y": 141,
-                "zoom": 0.68
+                "x": -3160,
+                "y": 157,
+                "zoom": 0.57
             },
             "filename": "刷取时空涡流",
-            "version": "v2.1.0"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_刷取时空涡流": {
@@ -75,7 +79,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
                 "x": 3366,
@@ -84,7 +87,7 @@
         }
     },
     "开始涡流奖励确认": {
-        "timeout": 240000,
+        "timeout": 242000,
         "next": [
             "涡流奖励确认"
         ],
@@ -96,7 +99,7 @@
         }
     },
     "开始确认今日Buff": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "确认今日Buff",
             "确认涡流挑战"
@@ -109,7 +112,7 @@
         }
     },
     "开始确认前往时空涡流界面": {
-        "post_delay": 5000,
+        "post_delay": 3000,
         "next": [
             "确认前往时空涡流界面",
             "开始确认时空涡流奖励"
@@ -122,7 +125,7 @@
         }
     },
     "开始确认时空涡流奖励": {
-        "post_delay": 14000,
+        "post_delay": 12000,
         "next": [
             "[JumpBack]检查狂暴涡流关键词",
             "[JumpBack]确认时空涡流奖励",
@@ -193,7 +196,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "开始等待画面无变化涡流"
         ],
@@ -205,7 +207,7 @@
         }
     },
     "有没有提示什么的-涡流": {
-        "post_delay": 5000,
+        "post_delay": 3000,
         "next": [
             "有没有提示什么的",
             "开始等待画面无变化涡流"
@@ -271,7 +273,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "按Esc返回主界面开始"
         ],
@@ -308,7 +309,6 @@
                 ]
             }
         },
-        "post_delay": 2000,
         "next": [
             "有没有提示什么的-涡流"
         ],
@@ -324,10 +324,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    730,
-                    641,
-                    162,
-                    42
+                    728,
+                    634,
+                    172,
+                    77
                 ],
                 "expected": [
                     "挑战"
@@ -337,7 +337,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 15000,
+        "post_delay": 13000,
         "next": [
             "[JumpBack]点击挑战界面-涡流-第二次",
             "开始确认今日Buff"
@@ -355,10 +355,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    730,
-                    641,
-                    162,
-                    42
+                    728,
+                    634,
+                    172,
+                    77
                 ],
                 "expected": [
                     "挑战"
@@ -368,7 +368,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 15000,
+        "post_delay": 13000,
         "$__mpe_code": {
             "position": {
                 "x": 4072,
@@ -381,10 +381,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    572,
-                    478,
-                    154,
-                    65
+                    571,
+                    452,
+                    144,
+                    98
                 ],
                 "expected": [
                     "点击"
@@ -394,7 +394,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "确认涡流挑战"
         ],
@@ -416,14 +415,15 @@
                     136
                 ],
                 "template": [
-                    "时空涡流确认标志.png"
+                    "时空涡流确认标志.png",
+                    "时空涡流确认标志-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 5000,
+        "post_delay": 3000,
         "next": [
             "[JumpBack]确认前往时空涡流界面-第二次",
             "开始确认时空涡流奖励"
@@ -432,6 +432,34 @@
             "position": {
                 "x": 1011,
                 "y": -922
+            }
+        }
+    },
+    "确认前往时空涡流界面-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1041,
+                    295,
+                    180,
+                    136
+                ],
+                "template": [
+                    "时空涡流确认标志.png",
+                    "时空涡流确认标志-pc.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 3000,
+        "$__mpe_code": {
+            "position": {
+                "x": 1402,
+                "y": -1123
             }
         }
     },
@@ -453,7 +481,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "$__mpe_code": {
             "position": {
                 "x": 2988,
@@ -479,7 +507,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "$__mpe_code": {
             "position": {
                 "x": 3025,
@@ -509,79 +537,23 @@
                     133
                 ],
                 "template": [
-                    "刷体力标志.png"
+                    "刷体力标志.png",
+                    "刷体力标志-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "进入时空涡流界面",
             "[JumpBack]进入刷体力界面-刷取时空涡流-第二次"
         ],
         "$__mpe_code": {
             "position": {
-                "x": -367,
-                "y": -467
-            }
-        }
-    },
-    "进入时空涡流界面": {
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    36,
-                    47,
-                    1019,
-                    74
-                ],
-                "expected": [
-                    "时空涡流"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "next": [
-            "[JumpBack]进入时空涡流界面-第二次",
-            "开始确认前往时空涡流界面"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 167,
-                "y": -590
-            }
-        }
-    },
-    "进入时空涡流界面-第二次": {
-        "max_hit": 25,
-        "recognition": {
-            "type": "OCR",
-            "param": {
-                "roi": [
-                    46,
-                    28,
-                    870,
-                    155
-                ],
-                "expected": [
-                    "时空涡流"
-                ]
-            }
-        },
-        "action": {
-            "type": "Click"
-        },
-        "post_delay": 2000,
-        "$__mpe_code": {
-            "position": {
-                "x": 484,
-                "y": -921
+                "x": -379,
+                "y": -391
             }
         }
     },
@@ -597,45 +569,74 @@
                     133
                 ],
                 "template": [
-                    "刷体力标志.png"
+                    "刷体力标志.png",
+                    "刷体力标志-pc.png"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "$__mpe_code": {
             "position": {
-                "x": -65,
-                "y": -788
+                "x": -37,
+                "y": -933
             }
         }
     },
-    "确认前往时空涡流界面-第二次": {
-        "max_hit": 25,
+    "进入时空涡流界面": {
         "recognition": {
-            "type": "TemplateMatch",
+            "type": "OCR",
             "param": {
                 "roi": [
-                    1041,
-                    295,
-                    180,
-                    136
+                    33,
+                    38,
+                    1124,
+                    133
                 ],
-                "template": [
-                    "时空涡流确认标志.png"
+                "expected": [
+                    "时空涡流"
                 ]
             }
         },
         "action": {
             "type": "Click"
         },
-        "post_delay": 5000,
+        "next": [
+            "[JumpBack]进入时空涡流界面-第二次",
+            "开始确认前往时空涡流界面"
+        ],
         "$__mpe_code": {
             "position": {
-                "x": 1360,
-                "y": -1050
+                "x": 210,
+                "y": -647
+            }
+        }
+    },
+    "进入时空涡流界面-第二次": {
+        "max_hit": 25,
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    33,
+                    38,
+                    1124,
+                    133
+                ],
+                "expected": [
+                    "时空涡流"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "$__mpe_code": {
+            "position": {
+                "x": 484,
+                "y": -921
             }
         }
     }

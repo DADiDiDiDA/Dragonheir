@@ -3,20 +3,24 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1798714145797,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\收取海岛矿场资源.json",
             "savedViewport": {
-                "x": -1536,
-                "y": 290,
-                "zoom": 0.59
+                "x": -2311,
+                "y": 307,
+                "zoom": 0.69
             },
             "filename": "收取海岛矿场资源",
-            "version": "v2.1.0"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_收取海岛矿场资源": {
         "$__mpe_code": {
             "position": {
-                "x": 4861,
-                "y": 185
+                "x": 4574,
+                "y": 168
             }
         }
     },
@@ -46,15 +50,15 @@
                 ]
             }
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "开始领取矿场奖励",
             "按Esc返回主界面开始"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3849,
-                "y": 41
+                "x": 3538,
+                "y": 18
             }
         }
     },
@@ -76,27 +80,27 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "按Esc返回主界面开始"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4370,
-                "y": -163
+                "x": 4124,
+                "y": -166
             }
         }
     },
     "收取海岛资源开始-矿场": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "进入海岛界面-矿场",
             "无海岛界面-已位于海岛矿场"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 1957,
-                "y": 53
+                "x": 2326,
+                "y": 43
             }
         }
     },
@@ -129,15 +133,15 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 5000,
+        "post_delay": 3000,
         "next": [
             "开始进入矿场",
             "[JumpBack]进入海岛界面-矿场-第二次"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2743,
-                "y": -130
+                "x": 2779,
+                "y": -176
             }
         }
     },
@@ -160,11 +164,11 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 5000,
+        "post_delay": 3000,
         "$__mpe_code": {
             "position": {
-                "x": 3012,
-                "y": -306
+                "x": 3109,
+                "y": -352
             }
         }
     }

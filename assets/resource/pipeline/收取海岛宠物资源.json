@@ -38,7 +38,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "按Esc返回主界面开始"
         ],
@@ -67,7 +66,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "开始领取宠物奖励",
             "按Esc返回主界面开始"
@@ -97,7 +96,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "next": [
             "确认魔宠奖励",
             "[JumpBack]开始领取宠物奖励-第二次"
@@ -110,7 +109,7 @@
         }
     },
     "收取海岛资源开始-宠物": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "进入海岛界面-宠物",
             "无海岛界面-已位于海岛宠物"
@@ -152,7 +151,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "开始孵化新的魔宠",
             "按Esc返回主界面开始"
@@ -182,7 +181,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 5000,
+        "post_delay": 3000,
         "next": [
             "开始进入宠物"
         ],
@@ -212,7 +211,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 3000,
+        "post_delay": 1000,
         "$__mpe_code": {
             "position": {
                 "x": 3957,

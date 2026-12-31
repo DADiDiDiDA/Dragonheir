@@ -3,13 +3,17 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
+            "lastSyncTime": 1798714241127,
+            "isModifiedExternally": false,
+            "isDeleted": false,
+            "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\领取邮箱奖励.json",
             "savedViewport": {
-                "x": -2350,
-                "y": -52,
-                "zoom": 0.59
+                "x": -1682,
+                "y": 59,
+                "zoom": 0.42
             },
             "filename": "领取邮箱奖励",
-            "version": "v2.1.0"
+            "version": "v2.3.0"
         }
     },
     "$__mpe_external_按Esc返回主界面开始_领取邮箱奖励": {
@@ -25,10 +29,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    227,
-                    633,
-                    133,
-                    44
+                    171,
+                    622,
+                    208,
+                    75
                 ],
                 "expected": [
                     "键领取"
@@ -38,7 +42,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "[JumpBack]一键领取邮箱奖励-第二次",
             "确认邮箱奖励",
@@ -57,10 +61,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    227,
-                    633,
-                    133,
-                    44
+                    171,
+                    622,
+                    208,
+                    75
                 ],
                 "expected": [
                     "键领取"
@@ -70,7 +74,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 4000,
+        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
                 "x": 4739,
@@ -79,7 +83,7 @@
         }
     },
     "开始一键领取邮箱奖励": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "一键领取邮箱奖励",
             "无待领取奖励-邮箱"
@@ -113,7 +117,8 @@
                     104
                 ],
                 "template": [
-                    "有可领取邮件图标.png"
+                    "有可领取邮件图标.png",
+                    "有可领取邮件图标-pc.png"
                 ],
                 "green_mask": true,
                 "threshold": [
@@ -124,7 +129,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "[JumpBack]点击邮箱-第二次",
             "开始一键领取邮箱奖励"
@@ -148,7 +152,8 @@
                     104
                 ],
                 "template": [
-                    "有可领取邮件图标.png"
+                    "有可领取邮件图标.png",
+                    "有可领取邮件图标-pc.png"
                 ],
                 "green_mask": true,
                 "threshold": [
@@ -159,7 +164,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "$__mpe_code": {
             "position": {
                 "x": 3757,
@@ -185,7 +189,6 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 2000,
         "next": [
             "返回主界面-邮箱"
         ],
@@ -208,15 +211,15 @@
         }
     },
     "领取邮箱奖励开始": {
-        "post_delay": 4000,
+        "post_delay": 2000,
         "next": [
             "点击邮箱",
             "无待领取奖励-邮箱"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 2880,
-                "y": 544
+                "x": 2700,
+                "y": 651
             }
         }
     }
