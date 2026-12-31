@@ -44,9 +44,9 @@
 
 ## 使用前准备
 
-- **控制器**（二选一）：
-    - 安卓端（ADB），`display_short_side: 720`，推荐 MuMu 模拟器，分辨率 **1920 × 1080**
+- **控制器**（二选一，默认 **PC 端（Win32）**）：
     - PC 端（Win32），匹配窗口标题含「龙息」且类名为 `UnityWndClass` 的客户端窗口；连接方式与其它 PC 项目一致（`PrintWindow` 截图、`Seize` 鼠键），`display_short_side: 720`
+    - 安卓端（ADB），`display_short_side: 720`，推荐 MuMu 模拟器，分辨率 **1920 × 1080**
 - 关闭游戏设置里的「省电模式」
 - PC 端想从 WeGame 自动启动游戏，请按下方「PC 端 WeGame 自动启动（pretask）」准备
 
