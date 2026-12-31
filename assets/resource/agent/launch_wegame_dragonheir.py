@@ -84,6 +84,8 @@ POWERSHELL = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"),
                           "System32", "WindowsPowerShell", "v1.0", "powershell.exe")
 DEBUG_LOG = os.path.join(LOG_DIR, "pretask_debug.log")
 OCR_TMP = os.path.join(LOG_DIR, "ocr_tmp.png")
+RUN_LOG = os.path.join(LOG_DIR, "pretask_run.log")
+RUN_PID_FILE = os.path.join(LOG_DIR, "pretask.pid")
 
 CONFIDENCE = 0.85                 # 模板匹配置信度（实测收起态 1.0 / 展开态约 0.68）
 OCR_SCALE = 2                     # OCR 前放大倍数，放大后中文识别更完整
@@ -115,6 +117,7 @@ CLICK_VERIFY_POLL = 0.5           # 点击后验证循环的轻量检查间隔
 CLICK_VERIFY_OCR_INTERVAL = 2     # 点击后验证 OCR 的间隔（降低 PowerShell 调用频率）
 CLICK_RETRY_INTERVAL = 4          # 判定未生效后隔多久重新定位并再点
 PROGRESS_LOG_INTERVAL = 20        # 进度日志间隔
+WEGAME_LOST_RECOVER = 20          # WeGame 窗口消失多久后尝试重新拉起（期间可能短暂重建）
 TOTAL_BUDGET = 30 * 60            # 整次运行硬上限（MFA pretask 本身没有超时）
 LOG_RETENTION_DAYS = 7
 
@@ -122,7 +125,91 @@ T_START = time.monotonic()
 
 
 def log(msg):
-    print(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] {msg}", flush=True)
+    line = f"[{datetime.datetime.now().strftime('%H:%M:%S')}] {msg}"
+    print(line, flush=True)
+    # 日志由脚本自己写入文件，不再由 cmd 重定向 python 的 stdout：
+    # 否则残留进程会长期占用日志句柄，导致下一次 pretask 无法写日志直接失败
+    try:
+        with open(RUN_LOG, "a", encoding="utf-8") as f:
+            f.write(line + "\n")
+    except Exception:
+        pass
+
+
+def _is_script_pid(pid, script_name):
+    try:
+        p = psutil.Process(pid)
+        if not p.is_running() or p.status() == psutil.STATUS_ZOMBIE:
+            return False
+        return script_name.lower() in " ".join(p.cmdline() or []).lower()
+    except Exception:
+        return False
+
+
+def reset_stale_launch():
+    """单实例：结束上一次残留的本脚本进程（例如 MFA 停止任务时未被终止的旧 pretask），
+    避免旧流程继续点击 WeGame 或占用运行痕迹；新一次运行接管。"""
+    try:
+        old = 0
+        if os.path.isfile(RUN_PID_FILE):
+            with open(RUN_PID_FILE, "r", encoding="utf-8") as f:
+                old = int((f.read() or "0").strip() or 0)
+        if old and old != os.getpid() and _is_script_pid(old, "launch_wegame_dragonheir.py"):
+            log(f"ℹ️ 发现残留的旧 pretask 进程 pid={old}，结束它以接管本次运行")
+            try:
+                p = psutil.Process(old)
+                p.terminate()
+                try:
+                    p.wait(timeout=3)
+                except Exception:
+                    pass
+                if _is_script_pid(old, "launch_wegame_dragonheir.py"):
+                    p.kill()
+            except Exception:
+                pass
+    except Exception:
+        pass
+    try:
+        with open(RUN_PID_FILE, "w", encoding="utf-8") as f:
+            f.write(str(os.getpid()))
+    except Exception:
+        pass
+
+
+def release_launch_pid():
+    try:
+        if os.path.isfile(RUN_PID_FILE):
+            # Windows 下不能删除仍被打开的文件：先读完并关闭句柄，再删除
+            with open(RUN_PID_FILE, "r", encoding="utf-8") as f:
+                content = (f.read() or "").strip()
+            if content == str(os.getpid()):
+                os.remove(RUN_PID_FILE)
+    except Exception:
+        pass
+
+
+def stop_old_watchers():
+    """结束上一轮游戏留下的 WeGame 监视进程。
+
+    旧监视在检测到旧游戏退出后会关闭 WeGame；如果此时新一轮 pretask 刚好拉起 WeGame，
+    旧监视会把新拉起的 WeGame 一起结束（点击「启动」时窗口消失）。新流程开始时接管监视权。
+    """
+    killed = []
+    me = os.getpid()
+    for p in psutil.process_iter(["pid", "name", "cmdline"]):
+        try:
+            if p.info["pid"] == me:
+                continue
+            cmd = " ".join(p.info.get("cmdline") or [])
+            low = cmd.lower()
+            if "close_wegame_when_game_exit.py" in low and "--close-now" not in low:
+                p.kill()
+                killed.append(p.info["pid"])
+        except Exception:
+            continue
+    if killed:
+        log(f"ℹ️ 已结束旧的 WeGame 监视进程：{killed}（避免其误关新启动的 WeGame）")
+    return killed
 
 
 def budget_left():
@@ -771,6 +858,7 @@ def wait_page_and_launch():
     """等待游戏页出现「启动」/「更新」按钮；处理更新并点击「启动」。成功返回 True。"""
     t0 = time.time()
     deadline = t0 + READY_TIMEOUT
+    page_t0 = t0                      # 当前这一次页面加载的计时起点（重新拉起 WeGame 后会重置）
     last_update_click = 0.0
     last_update_pos = None
     update_clicked = False
@@ -778,12 +866,42 @@ def wait_page_and_launch():
     page_ready_at = None
     start_attempts = 0
     last_lines_sig = None
+    win_lost_since = None
 
     while time.time() < deadline and budget_left() > 0:
         win = ensure_wegame_visible()
         if not win:
-            time.sleep(POLL_INTERVAL)
+            now = time.time()
+            if win_lost_since is None:
+                win_lost_since = now
+                log("⚠️ WeGame 窗口不见了，等待重新出现...")
+                time.sleep(POLL_INTERVAL)
+                continue
+            if now - win_lost_since < WEGAME_LOST_RECOVER:
+                time.sleep(POLL_INTERVAL)
+                continue
+            # 窗口持续不在（被关闭/崩溃/被外部结束）：尝试重新拉起并回到游戏页，
+            # 而不是无日志地空等到 READY_TIMEOUT
+            log(f"⚠️ WeGame 窗口已消失 {int(now - win_lost_since)}s，尝试重新拉起...")
+            if not ensure_wegame_window(timeout=60):
+                log("⛔ 重新拉起 WeGame 失败")
+                return False
+            log("🔄 WeGame 已重新拉起，重新定位「龙息：神寂」...")
+            if not open_game_page():
+                log("⛔ 重新拉起后未能在侧边栏找到并点击「龙息：神寂」")
+                return False
+            page_t0 = time.time()
+            page_ready_at = None
+            last_lines_sig = None
+            win_lost_since = None
+            last_update_click = 0.0
+            last_update_pos = None
+            update_clicked = False
+            last_progress = 0.0
+            start_attempts = 0
+            time.sleep(1.0)
             continue
+        win_lost_since = None
         try:
             img = pyautogui.screenshot()
         except Exception as e:
@@ -816,7 +934,7 @@ def wait_page_and_launch():
         if page_ready_at is None and page_ready(lines, kind):
             page_ready_at = now
         # 页面迟迟没有按钮/进度类文字 -> 很可能点错了条目或页面异常
-        if page_ready_at is None and now - t0 > PAGE_LOAD_TIMEOUT:
+        if page_ready_at is None and now - page_t0 > PAGE_LOAD_TIMEOUT:
             log(f"⛔ 点击条目后 {PAGE_LOAD_TIMEOUT}s 内未在按钮区域识别到按钮或更新进度")
             return False
 
@@ -870,20 +988,20 @@ def click_start_and_verify(pos):
             log("✅ 点击已生效：游戏进程已出现")
             return True
         w = ensure_wegame_visible()
-        if not w:
-            log("✅ 点击已生效：WeGame 窗口已收起")
-            return True
-        now = time.time()
-        if now - last_ocr >= CLICK_VERIFY_OCR_INTERVAL:
-            last_ocr = now
-            try:
-                lines = ocr_image(pyautogui.screenshot(), button_box(w))
-            except Exception:
-                lines = []
-            kind, _ = parse_button(lines)
-            if kind != "start":
-                log("✅ 点击已生效：按钮已离开「启动」状态")
-                return True
+        # 窗口暂时消失（包括 WeGame 收起或异常关闭）不能直接当作点击生效：
+        # 只有游戏进程/窗口出现，或按钮离开「启动」状态才算成功；否则等待外层恢复流程
+        if w:
+            now = time.time()
+            if now - last_ocr >= CLICK_VERIFY_OCR_INTERVAL:
+                last_ocr = now
+                try:
+                    lines = ocr_image(pyautogui.screenshot(), button_box(w))
+                except Exception:
+                    lines = []
+                kind, _ = parse_button(lines)
+                if kind != "start":
+                    log("✅ 点击已生效：按钮已离开「启动」状态")
+                    return True
         time.sleep(CLICK_VERIFY_POLL)
     log(f"⚠️ 点击后 {CLICK_VERIFY_TIMEOUT}s 内无反应")
     return False
@@ -941,6 +1059,9 @@ def main():
         return 1
     if not os.path.isfile(EXPAND_ICON):
         log(f"⚠️ 未找到侧边栏展开模板: {EXPAND_ICON}（侧边栏收起时将无法展开）")
+
+    # 0.2 接管监视权：结束上一轮游戏留下的 WeGame 监视进程，避免它把本轮新拉起的 WeGame 误关
+    stop_old_watchers()
 
     # 1. 游戏已在运行：直接跳过（仍然拉起监视，游戏退出后优雅关闭 WeGame）
     if get_game_window():
@@ -1007,6 +1128,8 @@ def _log_exit(*_a):
 if __name__ == "__main__":
     import atexit
     atexit.register(_log_exit)
+    atexit.register(release_launch_pid)
+    reset_stale_launch()
     try:
         code = main()
     except Exception:

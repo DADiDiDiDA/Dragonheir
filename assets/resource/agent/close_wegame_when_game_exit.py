@@ -217,11 +217,27 @@ def _wait_tree_gone(tree, timeout: float) -> set:
         time.sleep(0.5)
 
 
-def close_wegame(grace: float = GRACE_SEC) -> str:
+def launch_in_progress() -> bool:
+    """是否有一轮新的 pretask 正在启动（此时不能关闭 WeGame，避免误关刚拉起的界面）。"""
+    me = os.getpid()
+    for p in psutil.process_iter(["pid", "cmdline"]):
+        try:
+            if p.info["pid"] == me:
+                continue
+            cmd = " ".join(p.info.get("cmdline") or [])
+            if "launch_wegame_dragonheir.py" in cmd:
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def close_wegame(grace: float = GRACE_SEC, abort_if_launching: bool = False) -> str:
     """优雅关闭 WeGame：向 WeGame 进程树的可见顶层窗口发 WM_CLOSE → 等待 →
     仍有残留则仅对这些 WeGame 进程 PID 结束（不带 /T；此时游戏已退出，不会波及游戏）。
 
-    返回 "not_running" | "graceful" | "killed" | "left"。
+    abort_if_launching=True 时，在宽限期结束准备强杀前若检测到新一轮 pretask 已开始，放弃关闭。
+    返回 "not_running" | "graceful" | "killed" | "left" | "cancelled"。
     """
     tree = _wegame_tree_pids()
     roots = pids_of(WEGAME_PROCESS)
@@ -240,6 +256,9 @@ def close_wegame(grace: float = GRACE_SEC) -> str:
     if not left:
         log("WeGame 已优雅退出（%.1fs）" % (time.time() - t0))
         return "graceful"
+    if abort_if_launching and launch_in_progress():
+        log("宽限期内检测到新的 pretask 正在启动，中止关闭 WeGame（不再强制结束）")
+        return "cancelled"
     log("WM_CLOSE 后 %.0fs 内 WeGame 仍驻留（PID: %s），按 PID 结束（不带 /T）"
         % (grace, ",".join(str(p) for p in sorted(left))))
     for pid in sorted(left):
@@ -300,13 +319,19 @@ def main(argv=None) -> int:
                     gone_since = now
                     log("游戏已退出，等待稳定确认（%.0fs）" % args.stable_seconds)
                 elif now - gone_since >= args.stable_seconds:
+                    if launch_in_progress():
+                        log("检测到新的 pretask 正在启动，放弃本次关闭 WeGame（交由新流程接管）")
+                        return 0
                     log("游戏已退出并稳定，开始关闭 WeGame")
-                    log("结束：%s" % close_wegame(args.grace_seconds))
+                    log("结束：%s" % close_wegame(args.grace_seconds, abort_if_launching=True))
                     return 0
             elif now - t0 >= args.initial_grace_seconds:
+                if launch_in_progress():
+                    log("检测到新的 pretask 正在启动，放弃本次关闭 WeGame（交由新流程接管）")
+                    return 0
                 log("启动后 %.0fs 内未检测到游戏，视为游戏已结束，关闭 WeGame"
                     % args.initial_grace_seconds)
-                log("结束：%s" % close_wegame(args.grace_seconds))
+                log("结束：%s" % close_wegame(args.grace_seconds, abort_if_launching=True))
                 return 0
             if deadline and now >= deadline:
                 log("监视超过 %.1f 小时仍未检测到游戏退出，放弃（不关闭 WeGame）"

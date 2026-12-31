@@ -78,9 +78,13 @@ if defined PRETASK_SELFTEST (
 
 rem -u / PYTHONIOENCODING: force line buffering and a fixed encoding so the
 rem log stays readable and a killed process does not lose the log tail
+rem NOTE: do NOT redirect python stdout into the log here. A leftover pretask
+rem process would keep the log file handle open (append mode) and make the next
+rem run fail to open it, exiting instantly without any log. The Python script
+rem appends each line to pretask_run.log itself (open/write/close per line).
 set "PYTHONUNBUFFERED=1"
 set "PYTHONIOENCODING=utf-8"
-"%PYEXE%" -u "%~dp0launch_wegame_dragonheir.py" >>"%LOG%" 2>&1
+"%PYEXE%" -u "%~dp0launch_wegame_dragonheir.py"
 set "RC=%ERRORLEVEL%"
 
 >>"%LOG%" echo ===== %DATE% %TIME% END rc=%RC% =====
