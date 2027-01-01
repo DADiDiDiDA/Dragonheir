@@ -309,6 +309,9 @@ def main(argv=None) -> int:
         gone_since = None
         while True:
             now = time.time()
+            if os.path.isfile(os.path.join(LOG_DIR, "pretask.stop")):
+                log("检测到新一轮 pretask 的接管请求，监视退出（交由新流程接管）")
+                return 0
             if game_alive(args.game_process):
                 if not seen:
                     log("检测到游戏正在运行，开始监视退出")
@@ -345,6 +348,9 @@ def main(argv=None) -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main())
+    except KeyboardInterrupt:
+        log("监视被中断，优雅退出")
+        sys.exit(130)
     except Exception:
         import traceback
         try:
