@@ -6,7 +6,7 @@
     "contact": "",
     "license": "MIT",
     "welcome": "欢迎使用《龙息：神寂》自动化脚本！PC 端由 pretask 自动从 WeGame 启动游戏，并在游戏退出后关闭 WeGame；刷体力前请先在选项中选好副本与战斗方式，并确保能够通关。",
-    "version": "1.5.2",
+    "version": "1.5.9",
     "controller": [
         {
             "name": "PC端",
