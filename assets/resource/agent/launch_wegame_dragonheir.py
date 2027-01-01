@@ -102,7 +102,7 @@ TEXT_START = "启动"
 TEXT_UPDATE = "更新"
 
 # ---------- 时间参数 ----------
-WEGAME_WAIT_TIMEOUT = 120         # 拉起 WeGame 后等待窗口出现的最长时间
+WEGAME_WAIT_TIMEOUT = 180         # 拉起 WeGame 后等待窗口出现的最长时间（冷启动 ACE 检测可能较慢）
 PAGE_LOAD_TIMEOUT = 60            # 点击游戏条目后等待页面出现按钮/进度文字的最长时间
 READY_TIMEOUT = 25 * 60           # 等待「启动」可点（含更新下载/安装）的最长时长
 GAME_WAIT_TIMEOUT = 180           # 点击「启动」后等待游戏窗口出现的时间
@@ -719,7 +719,7 @@ def dump_failure(reason=""):
             pyautogui.screenshot(os.path.join(work, "screen.png"))
         except Exception:
             pass
-        for lf in (DEBUG_LOG, os.path.join(SCRIPT_DIR, "launch_wegame_dragonheir.log")):
+        for lf in (RUN_LOG, DEBUG_LOG, os.path.join(SCRIPT_DIR, "launch_wegame_dragonheir.log")):
             if os.path.isfile(lf):
                 try:
                     shutil.copy2(lf, work)
@@ -971,7 +971,7 @@ def wait_page_and_launch():
 
 def click_start_and_verify(pos):
     """点击「启动」一次，并在 CLICK_VERIFY_TIMEOUT 内确认生效：
-    游戏进程/窗口出现、WeGame 窗口收起，或按钮不再显示「启动」。
+    游戏进程/窗口出现，或按钮离开「启动」状态；WeGame 窗口收起/消失不直接判生效。
     未生效时由 wait_page_and_launch 重新 OCR 定位后再试（避免坐标偏差时反复点空）。"""
     try:
         if not _click_in_wegame(pos[0], pos[1]):
