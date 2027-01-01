@@ -3,14 +3,14 @@
         "$__mpe_code": {
             "prefix": "",
             "coordinateMode": "absolute-v1",
-            "lastSyncTime": 1798714135434,
+            "lastSyncTime": 1798770563818,
             "isModifiedExternally": false,
             "isDeleted": false,
             "filePath": "D:\\Automate\\Git-Maawork\\Dragonheir\\assets\\resource\\pipeline\\刷取时空涡流.json",
             "savedViewport": {
-                "x": -3160,
-                "y": 157,
-                "zoom": 0.57
+                "x": -2950,
+                "y": 413,
+                "zoom": 0.64
             },
             "filename": "刷取时空涡流",
             "version": "v2.3.0"
@@ -86,31 +86,6 @@
             }
         }
     },
-    "开始涡流奖励确认": {
-        "timeout": 242000,
-        "next": [
-            "涡流奖励确认"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 6482,
-                "y": 93
-            }
-        }
-    },
-    "开始确认今日Buff": {
-        "post_delay": 2000,
-        "next": [
-            "确认今日Buff",
-            "确认涡流挑战"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 4058,
-                "y": -327
-            }
-        }
-    },
     "开始确认前往时空涡流界面": {
         "post_delay": 3000,
         "next": [
@@ -142,13 +117,15 @@
         }
     },
     "开始等待画面无变化涡流": {
+        "timeout": 240000,
         "next": [
-            "开始涡流奖励确认"
+            "涡流奖励确认",
+            "[JumpBack]有没有提示什么的"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6163,
-                "y": 66
+                "x": 5324,
+                "y": -226
             }
         }
     },
@@ -183,10 +160,10 @@
             "type": "OCR",
             "param": {
                 "roi": [
-                    402,
-                    500,
-                    167,
-                    50
+                    394,
+                    481,
+                    604,
+                    326
                 ],
                 "expected": [
                     "继续"
@@ -196,26 +173,10 @@
         "action": {
             "type": "Click"
         },
-        "next": [
-            "开始等待画面无变化涡流"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 5837,
-                "y": -147
-            }
-        }
-    },
-    "有没有提示什么的-涡流": {
-        "post_delay": 3000,
-        "next": [
-            "有没有提示什么的",
-            "开始等待画面无变化涡流"
-        ],
-        "$__mpe_code": {
-            "position": {
-                "x": 5472,
-                "y": -15
+                "x": 5668,
+                "y": -366
             }
         }
     },
@@ -250,8 +211,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3353,
-                "y": -382
+                "x": 3383,
+                "y": -441
             }
         }
     },
@@ -278,8 +239,8 @@
         ],
         "$__mpe_code": {
             "position": {
-                "x": 6781,
-                "y": 269
+                "x": 5708,
+                "y": -30
             }
         }
     },
@@ -310,12 +271,12 @@
             }
         },
         "next": [
-            "有没有提示什么的-涡流"
+            "开始等待画面无变化涡流"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 5126,
-                "y": -47
+                "x": 4899,
+                "y": -230
             }
         }
     },
@@ -337,15 +298,15 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 13000,
+        "post_delay": 10000,
         "next": [
             "[JumpBack]点击挑战界面-涡流-第二次",
-            "开始确认今日Buff"
+            "确认涡流挑战"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 3710,
-                "y": -364
+                "x": 3766,
+                "y": -450
             }
         }
     },
@@ -368,7 +329,7 @@
         "action": {
             "type": "Click"
         },
-        "post_delay": 13000,
+        "post_delay": 10000,
         "$__mpe_code": {
             "position": {
                 "x": 4072,
@@ -394,13 +355,10 @@
         "action": {
             "type": "Click"
         },
-        "next": [
-            "确认涡流挑战"
-        ],
         "$__mpe_code": {
             "position": {
-                "x": 4461,
-                "y": -360
+                "x": 4878,
+                "y": -568
             }
         }
     },
@@ -517,12 +475,13 @@
     },
     "确认涡流挑战": {
         "next": [
+            "[JumpBack]确认今日Buff",
             "涡流挑战开始"
         ],
         "$__mpe_code": {
             "position": {
-                "x": 4754,
-                "y": -8
+                "x": 4429,
+                "y": -241
             }
         }
     },
